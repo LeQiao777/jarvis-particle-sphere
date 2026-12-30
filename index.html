@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Jarvis · 粒子球</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="audio.js"></script>
+  <script defer src="sphere.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="点击画面启用麦克风，按 H 打开音频设置">
+    <canvas aria-hidden="true"></canvas>
+  </main>
+  <aside hidden aria-label="音频设置" id="panel">
+    <header>
+      <h1>音频设置</h1>
+      <button id="close" aria-label="关闭设置" title="关闭设置 (H)">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10m0-10L3 13"/></svg>
+      </button>
+    </header>
+    <section id="mic">
+      <div class="line"><label for="micGain">麦克风增益</label><output for="micGain"></output></div>
+      <input id="micGain" type="range" min="0" max="4" step="0.05" value="1.5">
+      <div class="signal"><span>未启用</span><meter min="0" max="1" value="0" aria-label="麦克风电平"></meter></div>
+      <button type="button">启用麦克风</button>
+    </section>
+    <section id="system">
+      <div class="line"><label for="systemGain">系统增益</label><output for="systemGain"></output></div>
+      <input id="systemGain" type="range" min="0" max="4" step="0.05" value="1.25">
+      <div class="signal"><span>未启用</span><meter min="0" max="1" value="0" aria-label="系统声音电平"></meter></div>
+      <button type="button">捕获系统声音</button>
+      <p>选择「整个屏幕」并开启「同时分享系统音频」。只分析声音，不保存画面或录音。</p>
+    </section>
+  </aside>
+  <div role="status" aria-live="polite" id="notice" hidden></div>
+</body>
+</html>

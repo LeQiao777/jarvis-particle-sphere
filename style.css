@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  overflow: hidden;
+  font: 14px/1.55 "Segoe UI", "Microsoft YaHei UI", sans-serif;
+  color: #151515;
+  background: white;
+  user-select: none;
+}
+main { position: fixed; inset: 0; display: grid; place-items: center; touch-action: manipulation; }
+main.quiet { cursor: none; }
+canvas { display: block; width: 100vmin; height: 100vmin; }
+aside {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: min(296px, 100% - 40px);
+  max-height: calc(100% - 40px);
+  overflow: auto;
+  padding: 19px 22px 21px;
+  border: 1px solid #dedede;
+  border-radius: 18px;
+  box-shadow: 0 10px 38px #0000000e, 0 3px 9px #00000008;
+  background: rgba(255,255,255,.97);
+}
+header, .line, .signal { display: flex; align-items: center; justify-content: space-between; }
+h1 { margin: 0; font-size: 17px; font-weight: 600; }
+button, input { cursor: pointer; font: inherit; width: 100%; }
+button { background: #171717; color: white; border: 0; border-radius: 9px; padding: 9px; }
+button:hover { background: #333; }
+button:disabled { cursor: wait; opacity: .5; }
+button.active { background: #eee; color: #222; }
+button.active:hover, #close:hover { background: #e4e4e4; }
+#close { display: grid; width: 30px; padding: 7px; margin-right: -6px; background: transparent; }
+svg { stroke: #333; stroke-width: 1.5; }
+section { margin-top: 16px; }
+section + section { margin-top: 22px; padding-top: 20px; border-top: 1px solid #eee; }
+output { font-variant-numeric: tabular-nums; color: #555; }
+input { display: block; margin: 10px 0; accent-color: #111; }
+.signal, p { color: #666; font-size: 12px; }
+.signal { margin-bottom: 12px; }
+meter { width: 62%; height: 10px; border: none; }
+meter::-webkit-meter-bar { background: #eaeaea; border: none; }
+meter::-webkit-meter-optimum-value { background: #303030; }
+p { margin: 12px 0 0; line-height: 1.7; }
+#notice {
+  pointer-events: none;
+  position: fixed;
+  left: 50%;
+  bottom: 5%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(90%, 480px);
+  padding: 13px 20px;
+  border-radius: 12px;
+  background: #191919;
+  color: white;
+  box-shadow: 0 5px 20px #0001;
+}
